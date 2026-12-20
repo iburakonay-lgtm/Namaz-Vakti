@@ -1,0 +1,2196 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Namaz Vakti &amp; İbadet Asistanı</title>
+  <meta name="description" content="Reklamsız, çevrimdışı öncelikli, Diyanet uyumlu modern Namaz Vakti, İmsakiye, Zikirmatik ve Kıble Pusulası uygulaması." />
+
+  <!-- PWA & Mobil Tam Ekran Etiketleri -->
+  <meta name="theme-color" content="#0b1316" id="meta-theme-color" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Namaz Vakti" />
+  <meta name="format-detection" content="telephone=no" />
+
+  <!-- Gömülü SVG Uygulama İkonu (iOS & Favicon) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%230b1316'/%3E%3Ccircle cx='90' cy='90' r='64' fill='none' stroke='%23d4a853' stroke-width='4' opacity='0.35'/%3E%3Cpath d='M108 52a38 38 0 1 0 0 76 30 30 0 1 1 0-76z' fill='%23d4a853'/%3E%3Cpolygon points='118,64 121.5,73.5 131.5,73.5 123.5,79.5 126.5,89 118,83 109.5,89 112.5,79.5 104.5,73.5 114.5,73.5' fill='%232ca58d'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='36' fill='%230b1316'/%3E%3Ccircle cx='90' cy='90' r='62' fill='none' stroke='%23d4a853' stroke-width='4' opacity='0.35'/%3E%3Cpath d='M108 52a38 38 0 1 0 0 76 30 30 0 1 1 0-76z' fill='%23d4a853'/%3E%3Cpolygon points='118,64 121.5,73.5 131.5,73.5 123.5,79.5 126.5,89 118,83 109.5,89 112.5,79.5 104.5,73.5 114.5,73.5' fill='%232ca58d'/%3E%3C/svg%3E" />
+
+  <!-- Dinamik Manifest (Data URI) -->
+  <link rel="manifest" id="pwa-manifest" href="data:application/manifest+json;charset=utf-8,%7B%22name%22%3A%22Namaz%20Vakti%20%26%20%C4%B0badet%20Asistan%C4%B1%22%2C%22short_name%22%3A%22Namaz%20Vakti%22%2C%22description%22%3A%22Diyanet%20uyumlu%2C%20reklams%C4%B1z%20ve%20%C3%A7evrimd%C4%B1%C5%9F%C4%B1%20%C3%B6ncelikli%20namaz%20vakti%20asistan%C4%B1.%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22orientation%22%3A%22portrait%22%2C%22background_color%22%3A%22%230b1316%22%2C%22theme_color%22%3A%22%230b1316%22%2C%22lang%22%3A%22tr%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%2520viewBox%3D%270%200%20192%20192%27%253E%253Crect%2520width%3D%27192%27%2520height%3D%27192%27%2520rx%3D%2742%27%2520fill%3D%27%25230b1316%27%2F%253E%253Cpath%2520d%3D%27M114%2056a40%2040%200%201%200%200%2080%2032%2032%200%201%201%200-80z%27%2520fill%3D%27%2523d4a853%27%2F%253E%253C%2Fsvg%253E%22%2C%22sizes%22%3A%22192x192%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%2C%22purpose%22%3A%22any%20maskable%22%7D%5D%7D" />
+
+  <!-- Tipografi: Plus Jakarta Sans, Inter & Amiri -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --font-sans: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-arabic: 'Amiri', 'Traditional Arabic', Georgia, serif;
+
+      /* Gece Modu (Varsayılan) - Sıcak Minimalizm */
+      --bg-base: #0b1316;
+      --bg-gradient: radial-gradient(circle at 50% -10%, rgba(44, 165, 141, 0.16) 0%, rgba(212, 168, 83, 0.06) 36%, rgba(11, 19, 22, 1) 75%);
+      --surface: #121f24;
+      --surface-elevated: #17272d;
+      --surface-glass: rgba(15, 27, 31, 0.78);
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(212, 168, 83, 0.28);
+
+      --text-primary: #f4f1ea;
+      --text-secondary: #a5b2b6;
+      --text-muted: #6f7f85;
+
+      --accent: #d4a853;
+      --accent-soft: rgba(212, 168, 83, 0.14);
+      --accent-glow: rgba(212, 168, 83, 0.25);
+
+      --emerald: #2ca58d;
+      --emerald-soft: rgba(44, 165, 141, 0.15);
+
+      --warning: #e88b3d;
+      --warning-soft: rgba(232, 139, 61, 0.16);
+      --warning-glow: rgba(232, 139, 61, 0.3);
+
+      --ring-track: rgba(255, 255, 255, 0.07);
+      --shadow-card: 0 10px 28px rgba(0, 0, 0, 0.26);
+      --nav-bg: rgba(11, 19, 22, 0.84);
+    }
+
+    html[data-theme="light"] {
+      --bg-base: #f5f2eb;
+      --bg-gradient: radial-gradient(circle at 50% -10%, rgba(23, 92, 79, 0.10) 0%, rgba(176, 130, 42, 0.08) 40%, rgba(245, 242, 235, 1) 80%);
+      --surface: #ffffff;
+      --surface-elevated: #faf8f3;
+      --surface-glass: rgba(255, 255, 255, 0.84);
+      --border: rgba(20, 38, 42, 0.09);
+      --border-strong: rgba(23, 92, 79, 0.28);
+
+      --text-primary: #142226;
+      --text-secondary: #4e6066;
+      --text-muted: #7d8e93;
+
+      --accent: #b0822a;
+      --accent-soft: rgba(176, 130, 42, 0.12);
+      --accent-glow: rgba(176, 130, 42, 0.2);
+
+      --emerald: #175c4f;
+      --emerald-soft: rgba(23, 92, 79, 0.11);
+
+      --warning: #cf6b1d;
+      --warning-soft: rgba(207, 107, 29, 0.13);
+      --warning-glow: rgba(207, 107, 29, 0.22);
+
+      --ring-track: rgba(20, 38, 42, 0.09);
+      --shadow-card: 0 8px 24px rgba(20, 34, 38, 0.06);
+      --nav-bg: rgba(245, 242, 235, 0.86);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      height: 100%;
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    body {
+      background-image: var(--bg-gradient);
+      background-attachment: fixed;
+      min-height: 100dvh;
+      display: flex;
+      justify-content: center;
+    }
+
+    /* Çok hafif geometrik desen */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.032;
+      background-image: url("data:image/svg+xml,%3Csvg width='64' height='64' viewBox='0 0 64 64' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M32 4l8 20 20 8-20 8-8 20-8-20-20-8 20-8z' fill='none' stroke='%23d4a853' stroke-width='1'/%3E%3C/svg%3E");
+      background-size: 84px 84px;
+      z-index: 0;
+    }
+
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 520px;
+      min-height: 100dvh;
+      padding: calc(14px + env(safe-area-inset-top)) 16px calc(92px + env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Üst Başlık */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .location-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface-glass);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      padding: 8px 13px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.2s ease;
+      max-width: 68%;
+      box-shadow: var(--shadow-card);
+    }
+
+    .location-pill:active {
+      transform: scale(0.97);
+    }
+
+    .location-pill:hover {
+      border-color: var(--border-strong);
+    }
+
+    .location-pill .loc-text {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-glass);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: var(--text-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.94);
+    }
+
+    .icon-btn:hover {
+      border-color: var(--border-strong);
+    }
+
+    .date-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 4px;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      gap: 8px;
+    }
+
+    .date-strip .hijri-date {
+      color: var(--accent);
+      font-weight: 600;
+      text-align: right;
+    }
+
+    .status-dot {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .status-dot i {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--emerald);
+      display: inline-block;
+    }
+
+    .status-dot.offline i {
+      background: var(--warning);
+    }
+
+    /* Görünüm Sekmeleri */
+    .view {
+      display: none;
+      flex-direction: column;
+      gap: 16px;
+      animation: fadeIn 0.22s ease;
+    }
+
+    .view.active {
+      display: flex;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Merkezi Dairesel Sayaç (Hero Ring) */
+    .hero-card {
+      position: relative;
+      background: var(--surface-glass);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 20px 18px 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      box-shadow: var(--shadow-card);
+      transition: border-color 0.35s ease;
+    }
+
+    .hero-card.kerahat {
+      border-color: rgba(232, 139, 61, 0.45);
+    }
+
+    .kerahat-badge {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      background: var(--warning-soft);
+      color: var(--warning);
+      border: 1px solid rgba(232, 139, 61, 0.35);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      margin-bottom: 10px;
+      animation: softPulse 2.4s ease-in-out infinite;
+    }
+
+    .hero-card.kerahat .kerahat-badge {
+      display: inline-flex;
+    }
+
+    @keyframes softPulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.72; }
+    }
+
+    .ring-wrapper {
+      position: relative;
+      width: 224px;
+      height: 224px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ring-svg {
+      width: 100%;
+      height: 100%;
+      transform: rotate(-90deg);
+    }
+
+    .ring-track {
+      fill: none;
+      stroke: var(--ring-track);
+      stroke-width: 10;
+    }
+
+    .ring-progress {
+      fill: none;
+      stroke: var(--accent);
+      stroke-width: 10;
+      stroke-linecap: round;
+      transition: stroke-dashoffset 0.8s linear, stroke 0.35s ease;
+      filter: drop-shadow(0 0 8px var(--accent-glow));
+    }
+
+    .hero-card.kerahat .ring-progress {
+      stroke: var(--warning);
+      filter: drop-shadow(0 0 10px var(--warning-glow));
+    }
+
+    .ring-inner {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .next-label {
+      font-size: 11.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--text-secondary);
+      margin-bottom: 4px;
+    }
+
+    .next-name {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 6px;
+      transition: color 0.35s ease;
+    }
+
+    .hero-card.kerahat .next-name {
+      color: var(--warning);
+    }
+
+    .countdown {
+      font-size: 36px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.05;
+      color: var(--text-primary);
+    }
+
+    .next-target-time {
+      margin-top: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: rgba(128, 128, 128, 0.08);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    /* 6 Vakit Kartları Grid */
+    .prayer-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .prayer-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 13px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.25s ease, background 0.25s ease, opacity 0.25s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .prayer-card:active {
+      transform: scale(0.97);
+    }
+
+    .prayer-card.passed {
+      opacity: 0.62;
+    }
+
+    .prayer-card.active {
+      background: linear-gradient(145deg, var(--surface-elevated), var(--accent-soft));
+      border-color: var(--border-strong);
+      opacity: 1;
+    }
+
+    .prayer-card.active.kerahat-card {
+      background: linear-gradient(145deg, var(--surface-elevated), var(--warning-soft));
+      border-color: rgba(232, 139, 61, 0.5);
+    }
+
+    .prayer-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .prayer-meta {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .prayer-card.active .prayer-meta {
+      color: var(--accent);
+    }
+
+    .prayer-card.active.kerahat-card .prayer-meta {
+      color: var(--warning);
+    }
+
+    .prayer-check {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: transparent;
+      transition: all 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .prayer-card.done .prayer-check {
+      background: var(--emerald);
+      border-color: var(--emerald);
+      color: #ffffff;
+    }
+
+    .prayer-card.sunrise .prayer-check {
+      visibility: hidden;
+    }
+
+    .prayer-time {
+      font-size: 22px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+    }
+
+    .prayer-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .prayer-ar {
+      font-family: var(--font-arabic);
+      font-size: 15px;
+      line-height: 1;
+      color: var(--text-muted);
+    }
+
+    .prayer-card.active .prayer-ar {
+      color: var(--accent);
+      opacity: 0.85;
+    }
+
+    /* Günün Ayeti / Hadisi Kartı */
+    .quote-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .quote-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--emerald);
+    }
+
+    .quote-ar {
+      font-family: var(--font-arabic);
+      font-size: 21px;
+      line-height: 1.75;
+      text-align: right;
+      direction: rtl;
+      color: var(--text-primary);
+    }
+
+    .quote-tr {
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: var(--text-secondary);
+    }
+
+    .quote-src {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    /* Genel Kart & Başlık Stilleri (Alt Sekmeler) */
+    .panel-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 18px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .section-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .section-subtitle {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+    }
+
+    /* Aylık İmsakiye */
+    .month-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .month-label {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+    }
+
+    table.imsakiye {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+      min-width: 390px;
+    }
+
+    table.imsakiye th {
+      background: var(--surface-elevated);
+      color: var(--text-secondary);
+      font-weight: 700;
+      padding: 10px 6px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+    }
+
+    table.imsakiye td {
+      padding: 9px 5px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+      color: var(--text-primary);
+    }
+
+    table.imsakiye tr:last-child td {
+      border-bottom: none;
+    }
+
+    table.imsakiye tr.today-row {
+      background: var(--accent-soft);
+      font-weight: 700;
+    }
+
+    table.imsakiye tr.today-row td:first-child {
+      color: var(--accent);
+    }
+
+    /* Zikirmatik */
+    .zikir-chips {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      scrollbar-width: none;
+    }
+
+    .zikir-chips::-webkit-scrollbar {
+      display: none;
+    }
+
+    .chip-btn {
+      flex-shrink: 0;
+      padding: 8px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-elevated);
+      color: var(--text-secondary);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .chip-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--border-strong);
+      color: var(--accent);
+    }
+
+    .zikir-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 20px 12px 14px;
+      gap: 12px;
+    }
+
+    .zikir-ar {
+      font-family: var(--font-arabic);
+      font-size: 32px;
+      line-height: 1.5;
+      color: var(--accent);
+    }
+
+    .zikir-tr {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .zikir-meaning {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      max-width: 300px;
+    }
+
+    .zikir-tap-btn {
+      position: relative;
+      width: 190px;
+      height: 190px;
+      border-radius: 50%;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 6px 0;
+      user-select: none;
+      transition: transform 0.08s ease;
+    }
+
+    .zikir-tap-btn:active {
+      transform: scale(0.95);
+    }
+
+    .zikir-core {
+      position: absolute;
+      inset: 14px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, var(--surface-elevated), var(--surface));
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-card);
+    }
+
+    .zikir-count {
+      font-size: 48px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-primary);
+      line-height: 1;
+    }
+
+    .zikir-target-label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    .zikir-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .btn-soft {
+      flex: 1;
+      padding: 10px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface-elevated);
+      color: var(--text-primary);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: border-color 0.2s ease, transform 0.12s ease;
+    }
+
+    .btn-soft:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #0b1316;
+      border-color: transparent;
+      font-weight: 700;
+    }
+
+    html[data-theme="light"] .btn-primary {
+      color: #ffffff;
+    }
+
+    /* Kıble Pusulası */
+    .compass-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 0;
+    }
+
+    .compass-dial {
+      position: relative;
+      width: 210px;
+      height: 210px;
+      border-radius: 50%;
+      border: 2px solid var(--border-strong);
+      background: radial-gradient(circle, var(--surface-elevated) 0%, var(--surface) 75%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-card);
+    }
+
+    .compass-ring {
+      position: absolute;
+      inset: 0;
+      transition: transform 0.2s ease-out;
+    }
+
+    .compass-qibla-needle {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding-top: 10px;
+      transition: transform 0.25s ease-out;
+      pointer-events: none;
+    }
+
+    .compass-info-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      width: 100%;
+    }
+
+    .stat-mini {
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 10px 12px;
+      text-align: center;
+    }
+
+    .stat-mini .val {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stat-mini .lbl {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Ayarlar Listesi */
+    .settings-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .setting-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+    }
+
+    .setting-row .title {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .setting-row .desc {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Alt Gezinme Çubuğu (Thumb-zone Glassmorphism) */
+    .bottom-nav {
+      position: fixed;
+      bottom: calc(10px + env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 28px);
+      max-width: 492px;
+      background: var(--nav-bg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 6px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.34);
+      z-index: 40;
+    }
+
+    .nav-item {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      border-radius: 20px;
+      padding: 9px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      font-family: var(--font-sans);
+      font-size: 10.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .nav-item svg {
+      width: 21px;
+      height: 21px;
+    }
+
+    .nav-item.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    /* Konum Seçim Modalı */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 10, 12, 0.65);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      z-index: 60;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 492px;
+      max-height: 82dvh;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 18px 18px calc(20px + env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      animation: slideUp 0.22s ease;
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(24px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-header h2 {
+      font-size: 16.5px;
+      font-weight: 800;
+    }
+
+    .input-field, .select-field {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface-elevated);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      outline: none;
+    }
+
+    .input-field:focus, .select-field:focus {
+      border-color: var(--accent);
+    }
+
+    .city-list {
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding-right: 2px;
+      max-height: 290px;
+    }
+
+    .city-option {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 13px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface-elevated);
+      color: var(--text-primary);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.15s ease;
+      text-align: left;
+    }
+
+    .city-option:hover, .city-option.selected {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .city-option small {
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* Toast Bildirimi */
+    .toast {
+      position: fixed;
+      top: calc(16px + env(safe-area-inset-top));
+      left: 50%;
+      transform: translateX(-50%) translateY(-20px);
+      background: var(--surface-elevated);
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      box-shadow: var(--shadow-card);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 80;
+      white-space: nowrap;
+      max-width: 90%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .pwa-tip {
+      font-size: 12px;
+      line-height: 1.55;
+      color: var(--text-secondary);
+      background: var(--emerald-soft);
+      border: 1px solid rgba(44, 165, 141, 0.25);
+      border-radius: 16px;
+      padding: 12px 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- ÜST BAŞLIK -->
+    <header class="top-bar">
+      <button type="button" class="location-pill" id="btn-open-location" aria-label="Konum Seç">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--accent); flex-shrink: 0;">
+          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+          <circle cx="12" cy="10" r="3"></circle>
+        </svg>
+        <span class="loc-text" id="display-location">İstanbul - Küçükçekmece</span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--text-muted); flex-shrink: 0;">
+          <polyline points="6 9 12 15 18 9"></polyline>
+        </svg>
+      </button>
+
+      <div class="top-actions">
+        <button type="button" class="icon-btn" id="btn-refresh" title="Vakitleri Yenile" aria-label="Vakitleri Yenile">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="23 4 23 10 17 10"></polyline>
+            <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+          </svg>
+        </button>
+        <button type="button" class="icon-btn" id="btn-theme" title="Tema Değiştir" aria-label="Tema Değiştir">
+          <svg id="icon-theme-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg id="icon-theme-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- TARİH ŞERİDİ -->
+    <div class="date-strip">
+      <div>
+        <div id="display-gregorian">—</div>
+        <div class="status-dot" id="cache-status"><i></i><span>Yükleniyor...</span></div>
+      </div>
+      <div class="hijri-date" id="display-hijri">—</div>
+    </div>
+
+    <!-- SEKME 1: ANA EKRAN (DASHBOARD) -->
+    <main class="view active" id="view-home">
+      <section class="hero-card" id="hero-card">
+        <div class="kerahat-badge" id="kerahat-badge">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+            <line x1="12" y1="9" x2="12" y2="13"></line>
+            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+          </svg>
+          <span id="kerahat-text">Vakit Çıkıyor • Kerahat Uyarısı</span>
+        </div>
+
+        <div class="ring-wrapper">
+          <svg class="ring-svg" viewBox="0 0 220 220">
+            <circle class="ring-track" cx="110" cy="110" r="96"></circle>
+            <circle class="ring-progress" id="progress-ring" cx="110" cy="110" r="96" stroke-dasharray="603.1858" stroke-dashoffset="0"></circle>
+          </svg>
+          <div class="ring-inner">
+            <span class="next-label">Sıradaki Vakit</span>
+            <span class="next-name" id="next-prayer-name">—</span>
+            <div class="countdown" id="countdown-display">00:00:00</div>
+            <span class="next-target-time" id="next-prayer-time">Saat: --:--</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6 VAKİT KARTLARI -->
+      <section class="prayer-grid" id="prayer-grid" aria-label="Günlük Namaz Vakitleri"></section>
+
+      <!-- GÜNÜN AYETİ / DUASI -->
+      <section class="quote-card">
+        <div class="quote-header">
+          <span>Günün Ayeti</span>
+          <span id="quote-source-badge">Kur'an-ı Kerim</span>
+        </div>
+        <div class="quote-ar" id="daily-quote-ar"></div>
+        <div class="quote-tr" id="daily-quote-tr"></div>
+        <div class="quote-src" id="daily-quote-src"></div>
+      </section>
+    </main>
+
+    <!-- SEKME 2: AYLIK İMSAKİYE -->
+    <section class="view" id="view-calendar">
+      <div class="panel-card">
+        <div class="month-nav">
+          <button type="button" class="icon-btn" id="btn-prev-month" aria-label="Önceki Ay">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 18 9 12 15 6"></polyline></svg>
+          </button>
+          <div style="text-align: center;">
+            <div class="month-label" id="imsakiye-month-title">—</div>
+            <div class="section-subtitle" id="imsakiye-subtitle">Diyanet İşleri Başkanlığı (Method 13)</div>
+          </div>
+          <button type="button" class="icon-btn" id="btn-next-month" aria-label="Sonraki Ay">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </button>
+        </div>
+
+        <div class="table-wrap">
+          <table class="imsakiye">
+            <thead>
+              <tr>
+                <th>Gün</th>
+                <th>İmsak</th>
+                <th>Güneş</th>
+                <th>Öğle</th>
+                <th>İkindi</th>
+                <th>Akşam</th>
+                <th>Yatsı</th>
+              </tr>
+            </thead>
+            <tbody id="imsakiye-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEKME 3: ZİKİRMATİK -->
+    <section class="view" id="view-zikir">
+      <div class="panel-card">
+        <div class="section-title">
+          <span>Zikirmatik</span>
+          <span class="section-subtitle" id="zikir-total-badge">Toplam: 0</span>
+        </div>
+
+        <div class="zikir-chips" id="zikir-chips"></div>
+
+        <div class="zikir-stage">
+          <div class="zikir-ar" id="zikir-ar"></div>
+          <div class="zikir-tr" id="zikir-tr"></div>
+          <div class="zikir-meaning" id="zikir-meaning"></div>
+
+          <button type="button" class="zikir-tap-btn" id="btn-zikir-tap" aria-label="Zikir Say">
+            <svg class="ring-svg" viewBox="0 0 200 200">
+              <circle class="ring-track" cx="100" cy="100" r="88" stroke-width="10"></circle>
+              <circle class="ring-progress" id="zikir-ring" cx="100" cy="100" r="88" stroke-width="10" stroke-dasharray="552.92" stroke-dashoffset="552.92"></circle>
+            </svg>
+            <div class="zikir-core">
+              <span class="zikir-count" id="zikir-count">0</span>
+              <span class="zikir-target-label" id="zikir-target-label">Hedef: 33</span>
+            </div>
+          </button>
+
+          <div class="zikir-actions">
+            <button type="button" class="btn-soft" id="btn-zikir-undo">Geri Al</button>
+            <button type="button" class="btn-soft" id="btn-zikir-reset">Sıfırla</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEKME 4: KIBLE & AYARLAR -->
+    <section class="view" id="view-qibla">
+      <div class="panel-card">
+        <div class="section-title">
+          <span>Kıble Pusulası</span>
+          <span class="section-subtitle" id="qibla-status">Konuma göre</span>
+        </div>
+
+        <div class="compass-wrap">
+          <div class="compass-dial">
+            <div class="compass-ring" id="compass-ring">
+              <svg viewBox="0 0 210 210" width="210" height="210">
+                <text x="105" y="22" text-anchor="middle" fill="var(--text-secondary)" font-size="13" font-weight="700">K</text>
+                <text x="190" y="110" text-anchor="middle" fill="var(--text-muted)" font-size="12" font-weight="600">D</text>
+                <text x="105" y="198" text-anchor="middle" fill="var(--text-muted)" font-size="12" font-weight="600">G</text>
+                <text x="20" y="110" text-anchor="middle" fill="var(--text-muted)" font-size="12" font-weight="600">B</text>
+              </svg>
+            </div>
+            <div class="compass-qibla-needle" id="qibla-needle">
+              <svg width="34" height="86" viewBox="0 0 34 86">
+                <polygon points="17,4 28,28 20,28 20,82 14,82 14,28 6,28" fill="var(--accent)" />
+                <circle cx="17" cy="18" r="3" fill="var(--bg-base)" />
+              </svg>
+            </div>
+            <div style="width: 14px; height: 14px; border-radius: 50%; background: var(--emerald); border: 2px solid var(--surface); z-index: 2;"></div>
+          </div>
+
+          <div class="compass-info-grid">
+            <div class="stat-mini">
+              <div class="val" id="qibla-angle">151°</div>
+              <div class="lbl">Kıble Açısı (Kuzeyden)</div>
+            </div>
+            <div class="stat-mini">
+              <div class="val" id="qibla-distance">2.400 km</div>
+              <div class="lbl">Kâbe'ye Uzaklık</div>
+            </div>
+          </div>
+
+          <button type="button" class="btn-soft btn-primary" id="btn-enable-compass" style="width: 100%;">
+            Canlı Pusulayı Başlat (Sensör İzni)
+          </button>
+        </div>
+      </div>
+
+      <div class="panel-card">
+        <div class="section-title">
+          <span>Ayarlar &amp; Kurulum</span>
+        </div>
+
+        <div class="settings-list">
+          <div class="setting-row">
+            <div>
+              <div class="title">Hesaplama Yöntemi</div>
+              <div class="desc">Diyanet İşleri Başkanlığı (AlAdhan method=13)</div>
+            </div>
+            <span style="font-size: 11.5px; font-weight: 700; color: var(--emerald);">Aktif</span>
+          </div>
+
+          <div class="setting-row">
+            <div>
+              <div class="title">Konumu Değiştir</div>
+              <div class="desc" id="settings-loc-desc">GPS veya İl / İlçe seçimi</div>
+            </div>
+            <button type="button" class="chip-btn active" id="btn-settings-loc">Seç</button>
+          </div>
+
+          <div class="setting-row">
+            <div>
+              <div class="title">Titreşim (Zikirmatik)</div>
+              <div class="desc">Her dokunuşta hafif titreşim</div>
+            </div>
+            <button type="button" class="chip-btn active" id="btn-toggle-haptic">Açık</button>
+          </div>
+
+          <div class="setting-row">
+            <div>
+              <div class="title">Kerahat / Çıkış Uyarısı</div>
+              <div class="desc">Son 45 dakikada kehribar vurgu</div>
+            </div>
+            <span style="font-size: 11.5px; font-weight: 700; color: var(--warning);">45 dk</span>
+          </div>
+
+          <div class="pwa-tip">
+            <strong>Ana Ekrana Ekle (Tam Ekran Kullanım):</strong><br />
+            • <strong>iOS (Safari):</strong> Paylaş simgesine dokunun → <em>"Ana Ekrana Ekle"</em>.<br />
+            • <strong>Android (Chrome):</strong> Sağ üst menü (⋮) → <em>"Ana ekrana ekle / Uygulamayı yükle"</em>.
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ALT GEZİNME ÇUBUĞU (GLASSMORPHISM) -->
+  <nav class="bottom-nav" aria-label="Ana Menü">
+    <button type="button" class="nav-item active" data-tab="home">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+      </svg>
+      <span>Vakitler</span>
+    </button>
+    <button type="button" class="nav-item" data-tab="calendar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+        <line x1="16" y1="2" x2="16" y2="6"></line>
+        <line x1="8" y1="2" x2="8" y2="6"></line>
+        <line x1="3" y1="10" x2="21" y2="10"></line>
+      </svg>
+      <span>İmsakiye</span>
+    </button>
+    <button type="button" class="nav-item" data-tab="zikir">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="9"></circle>
+        <path d="M12 8v8"></path>
+        <path d="M8 12h8"></path>
+      </svg>
+      <span>Zikirmatik</span>
+    </button>
+    <button type="button" class="nav-item" data-tab="qibla">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="10"></circle>
+        <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
+      </svg>
+      <span>Kıble</span>
+    </button>
+  </nav>
+
+  <!-- KONUM SEÇİM MODALI -->
+  <div class="modal-backdrop" id="location-modal" role="dialog" aria-modal="true" aria-labelledby="modal-loc-title">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h2 id="modal-loc-title">Konum Seçimi</h2>
+        <button type="button" class="icon-btn" id="btn-close-modal" aria-label="Kapat">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <button type="button" class="btn-soft btn-primary" id="btn-use-gps">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <polygon points="3 11 22 2 13 21 11 13 3 11"></polygon>
+        </svg>
+        GPS ile Konumumu Bul
+      </button>
+
+      <input type="text" class="input-field" id="city-search" placeholder="İl veya ilçe ara (ör. Küçükçekmece, Ankara)..." autocomplete="off" />
+
+      <div class="city-list" id="city-list"></div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // Güvenli localStorage sarmalayıcısı
+      const storage = {
+        get(key, fallback = null) {
+          try {
+            const raw = localStorage.getItem(key);
+            return raw ? JSON.parse(raw) : fallback;
+          } catch (e) {
+            return fallback;
+          }
+        },
+        set(key, val) {
+          try {
+            localStorage.setItem(key, JSON.stringify(val));
+          } catch (e) {
+            // Sandbox / depolama sınırı sessizce geçilir
+          }
+        }
+      };
+
+      // Türkiye hazır il / ilçe listesi (koordinatlı, hızlı offline seçim)
+      const PRESET_LOCATIONS = [
+        { id: 'ist-kucukcekmece', name: 'İstanbul - Küçükçekmece', city: 'Istanbul', lat: 41.0005, lon: 28.7795 },
+        { id: 'ist-fatih', name: 'İstanbul - Fatih', city: 'Istanbul', lat: 41.0186, lon: 28.9497 },
+        { id: 'ist-kadikoy', name: 'İstanbul - Kadıköy', city: 'Istanbul', lat: 40.9901, lon: 29.0291 },
+        { id: 'ist-uskudar', name: 'İstanbul - Üsküdar', city: 'Istanbul', lat: 41.0226, lon: 29.0155 },
+        { id: 'ist-besiktas', name: 'İstanbul - Beşiktaş', city: 'Istanbul', lat: 41.0422, lon: 29.0083 },
+        { id: 'ist-basaksehir', name: 'İstanbul - Başakşehir', city: 'Istanbul', lat: 41.0931, lon: 28.8020 },
+        { id: 'ist-bakirkoy', name: 'İstanbul - Bakırköy', city: 'Istanbul', lat: 40.9792, lon: 28.8721 },
+        { id: 'ist-beylikduzu', name: 'İstanbul - Beylikdüzü', city: 'Istanbul', lat: 41.0011, lon: 28.6419 },
+        { id: 'ist-pendik', name: 'İstanbul - Pendik', city: 'Istanbul', lat: 40.8794, lon: 29.2333 },
+        { id: 'ist-umraniye', name: 'İstanbul - Ümraniye', city: 'Istanbul', lat: 41.0167, lon: 29.1167 },
+        { id: 'ankara', name: 'Ankara - Çankaya', city: 'Ankara', lat: 39.9208, lon: 32.8541 },
+        { id: 'izmir', name: 'İzmir - Konak', city: 'Izmir', lat: 38.4237, lon: 27.1428 },
+        { id: 'bursa', name: 'Bursa - Osmangazi', city: 'Bursa', lat: 40.1885, lon: 29.0610 },
+        { id: 'antalya', name: 'Antalya - Muratpaşa', city: 'Antalya', lat: 36.8969, lon: 30.7133 },
+        { id: 'konya', name: 'Konya - Selçuklu', city: 'Konya', lat: 37.8746, lon: 32.4932 },
+        { id: 'adana', name: 'Adana - Seyhan', city: 'Adana', lat: 37.0000, lon: 35.3213 },
+        { id: 'gaziantep', name: 'Gaziantep - Şahinbey', city: 'Gaziantep', lat: 37.0662, lon: 37.3833 },
+        { id: 'kayseri', name: 'Kayseri - Melikgazi', city: 'Kayseri', lat: 38.7312, lon: 35.4787 },
+        { id: 'trabzon', name: 'Trabzon - Ortahisar', city: 'Trabzon', lat: 41.0027, lon: 39.7168 },
+        { id: 'samsun', name: 'Samsun - İlkadım', city: 'Samsun', lat: 41.2867, lon: 36.3300 },
+        { id: 'diyarbakir', name: 'Diyarbakır - Sur', city: 'Diyarbakir', lat: 37.9144, lon: 40.2306 },
+        { id: 'eskisehir', name: 'Eskişehir - Odunpazarı', city: 'Eskisehir', lat: 39.7767, lon: 30.5206 },
+        { id: 'kocaeli', name: 'Kocaeli - İzmit', city: 'Kocaeli', lat: 40.7654, lon: 29.9408 },
+        { id: 'sakarya', name: 'Sakarya - Adapazarı', city: 'Sakarya', lat: 40.7569, lon: 30.3783 },
+        { id: 'erzurum', name: 'Erzurum - Yakutiye', city: 'Erzurum', lat: 39.9043, lon: 41.2679 },
+        { id: 'van', name: 'Van - İpekyolu', city: 'Van', lat: 38.4891, lon: 43.4089 }
+      ];
+
+      const PRAYER_META = [
+        { key: 'Fajr', label: 'İmsak', ar: 'الفجر', isFarz: true },
+        { key: 'Sunrise', label: 'Güneş', ar: 'الشروق', isFarz: false },
+        { key: 'Dhuhr', label: 'Öğle', ar: 'الظهر', isFarz: true },
+        { key: 'Asr', label: 'İkindi', ar: 'العصر', isFarz: true },
+        { key: 'Maghrib', label: 'Akşam', ar: 'المغرب', isFarz: true },
+        { key: 'Isha', label: 'Yatsı', ar: 'العشاء', isFarz: true }
+      ];
+
+      const HIJRI_MONTHS_TR = [
+        '', 'Muharrem', 'Safer', 'Rebiülevvel', 'Rebiülahir',
+        'Cemaziyelevvel', 'Cemaziyelahir', 'Recep', 'Şaban',
+        'Ramazan', 'Şevval', 'Zilkade', 'Zilhicce'
+      ];
+
+      const GREG_MONTHS_TR = [
+        'Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran',
+        'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'
+      ];
+
+      const DAYS_TR = ['Pazar', 'Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi'];
+
+      const DAILY_QUOTES = [
+        {
+          ar: 'إِنَّ الصَّلَاةَ كَانَتْ عَلَى الْمُؤْمِنِينَ كِتَابًا مَّوْقُوتًا',
+          tr: '“Şüphesiz namaz, müminler üzerine belirli vakitlere bağlanmış bir farzdır.”',
+          src: 'Nisâ Suresi, 103. Ayet'
+        },
+        {
+          ar: 'أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ',
+          tr: '“Bilesiniz ki, kalpler ancak Allah’ı anmakla huzur bulur.”',
+          src: 'Ra’d Suresi, 28. Ayet'
+        },
+        {
+          ar: 'فَإِنَّ مَعَ الْعُسْرِ يُسْرًا',
+          tr: '“Elbette zorluğun yanında bir kolaylık vardır.”',
+          src: 'İnşirah Suresi, 5. Ayet'
+        },
+        {
+          ar: 'وَاسْتَعِينُوا بِالصَّبْرِ وَالصَّلَاةِ',
+          tr: '“Sabrederek ve namaz kılarak Allah’tan yardım dileyin.”',
+          src: 'Bakara Suresi, 45. Ayet'
+        },
+        {
+          ar: 'رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً',
+          tr: '“Rabbimiz! Bize dünyada da iyilik ver, ahirette de iyilik ver.”',
+          src: 'Bakara Suresi, 201. Ayet'
+        }
+      ];
+
+      const ZIKIR_LIST = [
+        { id: 'subhanallah', label: 'Sübhânallâh', ar: 'سُبْحَانَ اللَّهِ', meaning: 'Allah’ı her türlü eksiklikten tenzih ederim.', target: 33 },
+        { id: 'elhamdulillah', label: 'Elhamdülillâh', ar: 'الْحَمْدُ لِلَّهِ', meaning: 'Hamd, Allah’a mahsustur.', target: 33 },
+        { id: 'allahuekber', label: 'Allâhu Ekber', ar: 'اللَّهُ أَكْبَرُ', meaning: 'Allah en büyüktür.', target: 34 },
+        { id: 'tevhid', label: 'Lâ ilâhe illallâh', ar: 'لَا إِلَهَ إِلَّا اللَّهُ', meaning: 'Allah’tan başka ilah yoktur.', target: 100 },
+        { id: 'istigfar', label: 'Estağfirullâh', ar: 'أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ', meaning: 'Yüce Allah’tan bağışlanma dilerim.', target: 100 },
+        { id: 'salavat', label: 'Salavât', ar: 'اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ', meaning: 'Allah’ım, Muhammed’e (s.a.v.) salât eyle.', target: 100 }
+      ];
+
+      // Uygulama Durumu (State)
+      const now = new Date();
+      let state = {
+        theme: storage.get('vakit_theme', 'dark'),
+        location: storage.get('vakit_location', PRESET_LOCATIONS[0]),
+        calendarYear: now.getFullYear(),
+        calendarMonth: now.getMonth() + 1,
+        monthData: null,
+        todayData: null,
+        isOfflineFallback: false,
+        donePrayers: storage.get('vakit_done_' + getTodayKey(), {}),
+        activeTab: 'home',
+        zikirIndex: storage.get('vakit_zikir_idx', 0),
+        zikirCounts: storage.get('vakit_zikir_counts', {}),
+        zikirTotal: storage.get('vakit_zikir_total', 0),
+        haptic: storage.get('vakit_haptic', true),
+        heading: null
+      };
+
+      let countdownTimer = null;
+      let toastTimer = null;
+      const RING_CIRCUMFERENCE = 2 * Math.PI * 96; // 603.1858
+      const ZIKIR_CIRCUMFERENCE = 2 * Math.PI * 88; // 552.92
+
+      // Yardımcı Fonksiyonlar
+      function getTodayKey(d = new Date()) {
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      }
+
+      function stripTime(str) {
+        if (!str) return '00:00';
+        return String(str).trim().split(' ')[0].slice(0, 5);
+      }
+
+      function parseMinutes(hhmm) {
+        const [h, m] = stripTime(hhmm).split(':').map(Number);
+        return (h || 0) * 60 + (m || 0);
+      }
+
+      function toDateToday(hhmm, baseDate = new Date()) {
+        const [h, m] = stripTime(hhmm).split(':').map(Number);
+        const dt = new Date(baseDate.getFullYear(), baseDate.getMonth(), baseDate.getDate(), h || 0, m || 0, 0, 0);
+        return dt;
+      }
+
+      function formatCountdown(ms) {
+        if (ms < 0) ms = 0;
+        const totalSec = Math.floor(ms / 1000);
+        const h = Math.floor(totalSec / 3600);
+        const m = Math.floor((totalSec % 3600) / 60);
+        const s = totalSec % 60;
+        return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
+      }
+
+      function setCacheStatus(text, isOffline) {
+        const el = document.getElementById('cache-status');
+        if (!el) return;
+        el.className = 'status-dot' + (isOffline ? ' offline' : '');
+        el.querySelector('span').textContent = text;
+      }
+
+      // Tema Yönetimi
+      function applyTheme(theme) {
+        state.theme = theme;
+        document.documentElement.setAttribute('data-theme', theme);
+        storage.set('vakit_theme', theme);
+        const metaTheme = document.getElementById('meta-theme-color');
+        if (metaTheme) metaTheme.setAttribute('content', theme === 'dark' ? '#0b1316' : '#f5f2eb');
+        const sun = document.getElementById('icon-theme-sun');
+        const moon = document.getElementById('icon-theme-moon');
+        if (sun && moon) {
+          sun.style.display = theme === 'dark' ? 'block' : 'none';
+          moon.style.display = theme === 'light' ? 'block' : 'none';
+        }
+      }
+
+      // Günün Ayeti
+      function renderDailyQuote() {
+        const dayIdx = Math.floor(Date.now() / 86400000) % DAILY_QUOTES.length;
+        const q = DAILY_QUOTES[dayIdx];
+        document.getElementById('daily-quote-ar').textContent = q.ar;
+        document.getElementById('daily-quote-tr').textContent = q.tr;
+        document.getElementById('daily-quote-src').textContent = q.src;
+      }
+
+      // Tarih Göstergesi
+      function renderDates(dayEntry) {
+        const d = new Date();
+        const greg = `${d.getDate()} ${GREG_MONTHS_TR[d.getMonth()]} ${d.getFullYear()}, ${DAYS_TR[d.getDay()]}`;
+        document.getElementById('display-gregorian').textContent = greg;
+
+        if (dayEntry && dayEntry.date && dayEntry.date.hijri) {
+          const h = dayEntry.date.hijri;
+          const mName = HIJRI_MONTHS_TR[Number(h.month.number)] || h.month.en || '';
+          document.getElementById('display-hijri').textContent = `${h.day} ${mName} ${h.year}`;
+        } else {
+          document.getElementById('display-hijri').textContent = 'Hicri tarih bekleniyor';
+        }
+      }
+
+      // Çevrimdışı ilk açılışta API ulaşılamazsa geçici güvenli örnek
+      function buildFallbackMonth(year, month) {
+        const daysInMonth = new Date(year, month, 0).getDate();
+        const arr = [];
+        for (let day = 1; day <= daysInMonth; day++) {
+          arr.push({
+            timings: {
+              Fajr: '06:45 (+03)',
+              Sunrise: '08:21 (+03)',
+              Dhuhr: '13:09 (+03)',
+              Asr: '15:32 (+03)',
+              Maghrib: '17:48 (+03)',
+              Isha: '19:18 (+03)'
+            },
+            date: {
+              gregorian: { day: String(day).padStart(2, '0'), month: { number: month }, year: String(year) },
+              hijri: { day: String(Math.min(day, 29)), month: { number: 7, en: 'Recep' }, year: '1448' }
+            }
+          });
+        }
+        return arr;
+      }
+
+      // AlAdhan API'den aylık veri çekme + localStorage önbellek
+      function getCacheKey(loc, year, month) {
+        const locId = loc.id || `${loc.lat.toFixed(2)}_${loc.lon.toFixed(2)}`;
+        return `vakit_cal_v1_${locId}_${year}_${month}`;
+      }
+
+      async function loadMonthData(year, month, forceRefresh = false) {
+        const loc = state.location;
+        const cacheKey = getCacheKey(loc, year, month);
+        const cached = storage.get(cacheKey, null);
+
+        if (cached && cached.data && cached.data.length > 0 && !forceRefresh) {
+          state.monthData = cached.data;
+          state.isOfflineFallback = false;
+          setCacheStatus(navigator.onLine ? 'Önbellekten • Güncel' : 'Çevrimdışı mod', !navigator.onLine);
+          applyLoadedMonth(year, month);
+        }
+
+        if (!navigator.onLine) {
+          if (!cached) {
+            state.monthData = buildFallbackMonth(year, month);
+            state.isOfflineFallback = true;
+            setCacheStatus('Çevrimdışı • Tahmini veri', true);
+            applyLoadedMonth(year, month);
+            showToast('İnternet yok; geçici örnek vakitler gösteriliyor.');
+          }
+          return;
+        }
+
+        // Arka planda veya ilk yüklemede API'den çek
+        const url = `https://api.aladhan.com/v1/calendar/${year}/${month}?latitude=${loc.lat}&longitude=${loc.lon}&method=13&calendarMethod=DIYANET`;
+        try {
+          if (!cached || forceRefresh) setCacheStatus('Diyanet vakitleri alınıyor...', false);
+          const res = await fetch(url);
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const json = await res.json();
+          if (json && json.code === 200 && Array.isArray(json.data) && json.data.length > 0) {
+            storage.set(cacheKey, { savedAt: Date.now(), data: json.data });
+            state.monthData = json.data;
+            state.isOfflineFallback = false;
+            setCacheStatus('Çevrimdışı hazır • Diyanet', false);
+            applyLoadedMonth(year, month);
+            if (forceRefresh) showToast('Vakitler güncellendi.');
+            return;
+          }
+          throw new Error('Geçersiz API yanıtı');
+        } catch (err) {
+          if (!cached) {
+            state.monthData = buildFallbackMonth(year, month);
+            state.isOfflineFallback = true;
+            setCacheStatus('Bağlantı yok • Tahmini', true);
+            applyLoadedMonth(year, month);
+            showToast('Vakit servisine ulaşılamadı, çevrimdışı yedek açıldı.');
+          } else {
+            setCacheStatus('Çevrimdışı önbellek', true);
+          }
+        }
+      }
+
+      function applyLoadedMonth(year, month) {
+        const t = new Date();
+        if (year === t.getFullYear() && month === t.getMonth() + 1 && state.monthData) {
+          const dayIdx = Math.min(t.getDate() - 1, state.monthData.length - 1);
+          state.todayData = state.monthData[dayIdx];
+          renderDates(state.todayData);
+          renderPrayerCards();
+          startCountdownLoop();
+        }
+        renderImsakiyeTable();
+      }
+
+      // Aktif sıradaki vakit ve ilerleme hesabı
+      function computeNextPrayer(timings, nowDate = new Date()) {
+        const list = PRAYER_META.map((m) => ({
+          ...m,
+          timeStr: stripTime(timings[m.key]),
+          dateObj: toDateToday(timings[m.key], nowDate)
+        }));
+
+        let nextIdx = list.findIndex((item) => item.dateObj.getTime() > nowDate.getTime());
+        let prevTime, nextTime, nextItem;
+
+        if (nextIdx === -1) {
+          // Tüm vakitler geçti → yarının İmsak vaktine geri sayım
+          const tomorrowFajr = toDateToday(timings.Fajr, nowDate);
+          tomorrowFajr.setDate(tomorrowFajr.getDate() + 1);
+          prevTime = list[list.length - 1].dateObj.getTime();
+          nextTime = tomorrowFajr.getTime();
+          nextItem = { ...list[0], isTomorrow: true };
+          nextIdx = 0;
+        } else if (nextIdx === 0) {
+          // İmsak öncesi (gece yarısından sonra)
+          const yesterdayIsha = toDateToday(timings.Isha, nowDate);
+          yesterdayIsha.setDate(yesterdayIsha.getDate() - 1);
+          prevTime = yesterdayIsha.getTime();
+          nextTime = list[0].dateObj.getTime();
+          nextItem = list[0];
+        } else {
+          prevTime = list[nextIdx - 1].dateObj.getTime();
+          nextTime = list[nextIdx].dateObj.getTime();
+          nextItem = list[nextIdx];
+        }
+
+        const totalSpan = Math.max(nextTime - prevTime, 1);
+        const remainingMs = Math.max(nextTime - nowDate.getTime(), 0);
+        const progress = Math.min(Math.max(1 - remainingMs / totalSpan, 0), 1);
+        const isKerahat = remainingMs > 0 && remainingMs <= 45 * 60 * 1000;
+
+        return { list, nextIdx, nextItem, remainingMs, progress, isKerahat };
+      }
+
+      // 6 Vakit Kartlarını Çiz
+      function renderPrayerCards() {
+        const grid = document.getElementById('prayer-grid');
+        if (!grid || !state.todayData) return;
+
+        const info = computeNextPrayer(state.todayData.timings);
+        const nowTs = Date.now();
+        grid.innerHTML = '';
+
+        info.list.forEach((p, idx) => {
+          const isActive = idx === info.nextIdx && !info.nextItem.isTomorrow;
+          const isPassed = p.dateObj.getTime() < nowTs;
+          const isDone = Boolean(state.donePrayers[p.key]);
+
+          const card = document.createElement('button');
+          card.type = 'button';
+          card.className = 'prayer-card' +
+            (isPassed ? ' passed' : '') +
+            (isActive ? ' active' : '') +
+            (isActive && info.isKerahat ? ' kerahat-card' : '') +
+            (isDone ? ' done' : '') +
+            (!p.isFarz ? ' sunrise' : '');
+
+          card.innerHTML = `
+            <div class="prayer-card-top">
+              <div class="prayer-meta">
+                <span>${p.label}</span>
+              </div>
+              <span class="prayer-check" aria-hidden="true">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              </span>
+            </div>
+            <div class="prayer-time">${p.timeStr}</div>
+            <div class="prayer-sub">
+              <span>${isActive ? 'Sıradaki' : (isDone ? 'Kılındı' : (isPassed ? 'Geçti' : 'Bekliyor'))}</span>
+              <span class="prayer-ar">${p.ar}</span>
+            </div>
+          `;
+
+          if (p.isFarz) {
+            card.addEventListener('click', () => {
+              const key = getTodayKey();
+              state.donePrayers[p.key] = !state.donePrayers[p.key];
+              storage.set('vakit_done_' + key, state.donePrayers);
+              renderPrayerCards();
+              if (state.haptic && navigator.vibrate) navigator.vibrate(15);
+            });
+          }
+
+          grid.appendChild(card);
+        });
+      }
+
+      // Canlı Geri Sayım Döngüsü
+      function updateCountdownTick() {
+        if (!state.todayData) return;
+        const info = computeNextPrayer(state.todayData.timings, new Date());
+
+        document.getElementById('next-prayer-name').textContent = info.nextItem.label;
+        document.getElementById('countdown-display').textContent = formatCountdown(info.remainingMs);
+        document.getElementById('next-prayer-time').textContent =
+          (info.nextItem.isTomorrow ? 'Yarın ' : 'Saat: ') + info.nextItem.timeStr;
+
+        const ring = document.getElementById('progress-ring');
+        if (ring) {
+          const offset = RING_CIRCUMFERENCE * (1 - info.progress);
+          ring.style.strokeDashoffset = offset.toFixed(2);
+        }
+
+        const hero = document.getElementById('hero-card');
+        if (hero) {
+          hero.classList.toggle('kerahat', info.isKerahat);
+        }
+
+        const kerahatText = document.getElementById('kerahat-text');
+        if (kerahatText && info.isKerahat) {
+          const mins = Math.ceil(info.remainingMs / 60000);
+          kerahatText.textContent = `Vakit Çıkıyor • Son ${mins} dk`;
+        }
+      }
+
+      function startCountdownLoop() {
+        if (countdownTimer) clearInterval(countdownTimer);
+        updateCountdownTick();
+        countdownTimer = setInterval(() => {
+          updateCountdownTick();
+          if (new Date().getSeconds() === 0) renderPrayerCards();
+        }, 1000);
+      }
+
+      // Aylık İmsakiye Tablosu
+      function renderImsakiyeTable() {
+        const title = document.getElementById('imsakiye-month-title');
+        const tbody = document.getElementById('imsakiye-body');
+        if (!title || !tbody) return;
+
+        title.textContent = `${GREG_MONTHS_TR[state.calendarMonth - 1]} ${state.calendarYear}`;
+        tbody.innerHTML = '';
+
+        if (!state.monthData || state.monthData.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="7" style="padding: 18px; color: var(--text-muted);">Veri yükleniyor...</td></tr>';
+          return;
+        }
+
+        const t = new Date();
+        const isCurrentMonth = t.getFullYear() === state.calendarYear && (t.getMonth() + 1) === state.calendarMonth;
+
+        state.monthData.forEach((dayObj, idx) => {
+          const dayNum = idx + 1;
+          const tr = document.createElement('tr');
+          if (isCurrentMonth && dayNum === t.getDate()) {
+            tr.className = 'today-row';
+          }
+          const tm = dayObj.timings;
+          tr.innerHTML = `
+            <td>${dayNum}</td>
+            <td>${stripTime(tm.Fajr)}</td>
+            <td>${stripTime(tm.Sunrise)}</td>
+            <td>${stripTime(tm.Dhuhr)}</td>
+            <td>${stripTime(tm.Asr)}</td>
+            <td>${stripTime(tm.Maghrib)}</td>
+            <td>${stripTime(tm.Isha)}</td>
+          `;
+          tbody.appendChild(tr);
+        });
+      }
+
+      // Zikirmatik İşlevleri
+      function renderZikir() {
+        const chipsWrap = document.getElementById('zikir-chips');
+        if (chipsWrap && chipsWrap.children.length === 0) {
+          ZIKIR_LIST.forEach((z, idx) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'chip-btn' + (idx === state.zikirIndex ? ' active' : '');
+            btn.textContent = `${z.label} (${z.target})`;
+            btn.addEventListener('click', () => {
+              state.zikirIndex = idx;
+              storage.set('vakit_zikir_idx', idx);
+              Array.from(chipsWrap.children).forEach((c, ci) => c.classList.toggle('active', ci === idx));
+              renderZikir();
+            });
+            chipsWrap.appendChild(btn);
+          });
+        }
+
+        const active = ZIKIR_LIST[state.zikirIndex] || ZIKIR_LIST[0];
+        const count = Number(state.zikirCounts[active.id] || 0);
+        document.getElementById('zikir-ar').textContent = active.ar;
+        document.getElementById('zikir-tr').textContent = active.label;
+        document.getElementById('zikir-meaning').textContent = active.meaning;
+        document.getElementById('zikir-count').textContent = count;
+        document.getElementById('zikir-target-label').textContent = `Hedef: ${active.target}`;
+        document.getElementById('zikir-total-badge').textContent = `Toplam: ${state.zikirTotal}`;
+
+        const ratio = Math.min(count / active.target, 1);
+        const zRing = document.getElementById('zikir-ring');
+        if (zRing) {
+          zRing.style.strokeDashoffset = (ZIKIR_CIRCUMFERENCE * (1 - ratio)).toFixed(2);
+          zRing.style.stroke = ratio >= 1 ? 'var(--emerald)' : 'var(--accent)';
+        }
+      }
+
+      // Kıble Açısı ve Kâbe Uzaklığı (Büyük Daire Formülü)
+      function calcQibla(lat, lon) {
+        const kaabaLat = 21.422487 * Math.PI / 180;
+        const kaabaLon = 39.826206 * Math.PI / 180;
+        const userLat = lat * Math.PI / 180;
+        const userLon = lon * Math.PI / 180;
+        const dLon = kaabaLon - userLon;
+
+        const y = Math.sin(dLon) * Math.cos(kaabaLat);
+        const x = Math.cos(userLat) * Math.sin(kaabaLat) - Math.sin(userLat) * Math.cos(kaabaLat) * Math.cos(dLon);
+        let bearing = Math.atan2(y, x) * 180 / Math.PI;
+        bearing = (bearing + 360) % 360;
+
+        // Haversine mesafe (km)
+        const R = 6371;
+        const dLat = kaabaLat - userLat;
+        const a = Math.sin(dLat / 2) ** 2 + Math.cos(userLat) * Math.cos(kaabaLat) * Math.sin(dLon / 2) ** 2;
+        const dist = R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+
+        return { bearing: Math.round(bearing), distance: Math.round(dist) };
+      }
+
+      function renderQibla() {
+        const { bearing, distance } = calcQibla(state.location.lat, state.location.lon);
+        document.getElementById('qibla-angle').textContent = `${bearing}°`;
+        document.getElementById('qibla-distance').textContent = `${distance.toLocaleString('tr-TR')} km`;
+
+        const needle = document.getElementById('qibla-needle');
+        const dial = document.getElementById('compass-ring');
+        if (state.heading !== null) {
+          const rot = bearing - state.heading;
+          if (needle) needle.style.transform = `rotate(${rot}deg)`;
+          if (dial) dial.style.transform = `rotate(${-state.heading}deg)`;
+          document.getElementById('qibla-status').textContent = 'Canlı sensör aktif';
+        } else {
+          if (needle) needle.style.transform = `rotate(${bearing}deg)`;
+          if (dial) dial.style.transform = 'rotate(0deg)';
+          document.getElementById('qibla-status').textContent = 'Statik kuzey referansı';
+        }
+      }
+
+      // Konum Seçici Modal İşlevleri
+      function renderLocationLabel() {
+        document.getElementById('display-location').textContent = state.location.name;
+        document.getElementById('settings-loc-desc').textContent = state.location.name;
+      }
+
+      function renderCityList(filter = '') {
+        const list = document.getElementById('city-list');
+        if (!list) return;
+        const q = filter.toLocaleLowerCase('tr-TR').trim();
+        list.innerHTML = '';
+
+        const filtered = PRESET_LOCATIONS.filter((loc) =>
+          loc.name.toLocaleLowerCase('tr-TR').includes(q)
+        );
+
+        if (filtered.length === 0) {
+          list.innerHTML = '<div style="text-align:center; padding:16px; color:var(--text-muted); font-size:13px;">Eşleşen il/ilçe bulunamadı.</div>';
+          return;
+        }
+
+        filtered.forEach((loc) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'city-option' + (state.location.id === loc.id ? ' selected' : '');
+          btn.innerHTML = `<span>${loc.name}</span><small>${loc.lat.toFixed(2)}, ${loc.lon.toFixed(2)}</small>`;
+          btn.addEventListener('click', () => {
+            selectLocation(loc);
+            closeModal();
+          });
+          list.appendChild(btn);
+        });
+      }
+
+      function selectLocation(loc) {
+        state.location = loc;
+        storage.set('vakit_location', loc);
+        renderLocationLabel();
+        renderQibla();
+        loadMonthData(state.calendarYear, state.calendarMonth, false);
+        showToast(`Konum ayarlandı: ${loc.name}`);
+      }
+
+      function openModal() {
+        document.getElementById('location-modal').classList.add('open');
+        document.getElementById('city-search').value = '';
+        renderCityList('');
+      }
+
+      function closeModal() {
+        document.getElementById('location-modal').classList.remove('open');
+      }
+
+      function requestGPS() {
+        if (!navigator.geolocation) {
+          showToast('Cihazınız GPS konumunu desteklemiyor.');
+          return;
+        }
+        showToast('GPS konumu alınıyor...');
+        navigator.geolocation.getCurrentPosition(
+          (pos) => {
+            const lat = pos.coords.latitude;
+            const lon = pos.coords.longitude;
+            selectLocation({
+              id: `gps_${lat.toFixed(2)}_${lon.toFixed(2)}`,
+              name: `GPS (${lat.toFixed(2)}, ${lon.toFixed(2)})`,
+              city: 'GPS',
+              lat,
+              lon
+            });
+            closeModal();
+          },
+          () => {
+            showToast('GPS izni verilmedi. Listeden il/ilçe seçebilirsiniz.');
+          },
+          { enableHighAccuracy: false, timeout: 8000, maximumAge: 600000 }
+        );
+      }
+
+      // Canlı Pusula Sensörü
+      function enableCompass() {
+        const handleOrient = (e) => {
+          let heading = null;
+          if (typeof e.webkitCompassHeading === 'number') {
+            heading = e.webkitCompassHeading;
+          } else if (typeof e.alpha === 'number') {
+            heading = (360 - e.alpha) % 360;
+          }
+          if (heading !== null) {
+            state.heading = heading;
+            renderQibla();
+          }
+        };
+
+        if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
+          DeviceOrientationEvent.requestPermission()
+            .then((res) => {
+              if (res === 'granted') {
+                window.addEventListener('deviceorientation', handleOrient, true);
+                showToast('Canlı pusula başlatıldı.');
+              } else {
+                showToast('Pusula sensör izni reddedildi.');
+              }
+            })
+            .catch(() => showToast('Pusula izni alınamadı.'));
+        } else if (typeof DeviceOrientationEvent !== 'undefined') {
+          window.addEventListener('deviceorientationabsolute', handleOrient, true);
+          window.addEventListener('deviceorientation', handleOrient, true);
+          showToast('Pusula sensörü dinleniyor.');
+        } else {
+          showToast('Bu cihazda pusula sensörü bulunamadı.');
+        }
+      }
+
+      // Sekme Değiştirme
+      function switchTab(tab) {
+        state.activeTab = tab;
+        document.querySelectorAll('.view').forEach((v) => v.classList.remove('active'));
+        const target = document.getElementById('view-' + tab);
+        if (target) target.classList.add('active');
+
+        document.querySelectorAll('.nav-item').forEach((n) => {
+          n.classList.toggle('active', n.dataset.tab === tab);
+        });
+
+        if (tab === 'calendar') renderImsakiyeTable();
+        if (tab === 'qibla') renderQibla();
+        if (tab === 'zikir') renderZikir();
+      }
+
+      // Olay Dinleyicileri
+      function bindEvents() {
+        document.querySelectorAll('.nav-item').forEach((btn) => {
+          btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+        });
+
+        document.getElementById('btn-theme').addEventListener('click', () => {
+          applyTheme(state.theme === 'dark' ? 'light' : 'dark');
+        });
+
+        document.getElementById('btn-refresh').addEventListener('click', () => {
+          loadMonthData(state.calendarYear, state.calendarMonth, true);
+        });
+
+        document.getElementById('btn-open-location').addEventListener('click', openModal);
+        document.getElementById('btn-settings-loc').addEventListener('click', openModal);
+        document.getElementById('btn-close-modal').addEventListener('click', closeModal);
+        document.getElementById('location-modal').addEventListener('click', (e) => {
+          if (e.target.id === 'location-modal') closeModal();
+        });
+        document.getElementById('btn-use-gps').addEventListener('click', requestGPS);
+        document.getElementById('city-search').addEventListener('input', (e) => renderCityList(e.target.value));
+
+        document.getElementById('btn-prev-month').addEventListener('click', () => {
+          state.calendarMonth--;
+          if (state.calendarMonth < 1) {
+            state.calendarMonth = 12;
+            state.calendarYear--;
+          }
+          loadMonthData(state.calendarYear, state.calendarMonth, false);
+        });
+
+        document.getElementById('btn-next-month').addEventListener('click', () => {
+          state.calendarMonth++;
+          if (state.calendarMonth > 12) {
+            state.calendarMonth = 1;
+            state.calendarYear++;
+          }
+          loadMonthData(state.calendarYear, state.calendarMonth, false);
+        });
+
+        document.getElementById('btn-zikir-tap').addEventListener('click', () => {
+          const active = ZIKIR_LIST[state.zikirIndex];
+          const prev = Number(state.zikirCounts[active.id] || 0);
+          state.zikirCounts[active.id] = prev + 1;
+          state.zikirTotal += 1;
+          storage.set('vakit_zikir_counts', state.zikirCounts);
+          storage.set('vakit_zikir_total', state.zikirTotal);
+          if (state.haptic && navigator.vibrate) {
+            navigator.vibrate(prev + 1 === active.target ? [35, 30, 35] : 18);
+          }
+          if (prev + 1 === active.target) {
+            showToast(`${active.label} hedefi (${active.target}) tamamlandı!`);
+          }
+          renderZikir();
+        });
+
+        document.getElementById('btn-zikir-undo').addEventListener('click', () => {
+          const active = ZIKIR_LIST[state.zikirIndex];
+          const cur = Number(state.zikirCounts[active.id] || 0);
+          if (cur > 0) {
+            state.zikirCounts[active.id] = cur - 1;
+            state.zikirTotal = Math.max(0, state.zikirTotal - 1);
+            storage.set('vakit_zikir_counts', state.zikirCounts);
+            storage.set('vakit_zikir_total', state.zikirTotal);
+            renderZikir();
+          }
+        });
+
+        document.getElementById('btn-zikir-reset').addEventListener('click', () => {
+          const active = ZIKIR_LIST[state.zikirIndex];
+          state.zikirCounts[active.id] = 0;
+          storage.set('vakit_zikir_counts', state.zikirCounts);
+          renderZikir();
+          showToast(`${active.label} sayacı sıfırlandı.`);
+        });
+
+        document.getElementById('btn-toggle-haptic').addEventListener('click', (e) => {
+          state.haptic = !state.haptic;
+          storage.set('vakit_haptic', state.haptic);
+          e.target.textContent = state.haptic ? 'Açık' : 'Kapalı';
+          e.target.classList.toggle('active', state.haptic);
+        });
+
+        document.getElementById('btn-enable-compass').addEventListener('click', enableCompass);
+
+        window.addEventListener('online', () => {
+          setCacheStatus('Çevrimiçi • Yenileniyor', false);
+          loadMonthData(state.calendarYear, state.calendarMonth, false);
+        });
+        window.addEventListener('offline', () => {
+          setCacheStatus('Çevrimdışı mod', true);
+        });
+      }
+
+      // İlk Başlatma
+      function init() {
+        applyTheme(state.theme);
+        renderLocationLabel();
+        renderDailyQuote();
+        renderDates(null);
+        renderZikir();
+        renderQibla();
+
+        const hapticBtn = document.getElementById('btn-toggle-haptic');
+        if (hapticBtn) {
+          hapticBtn.textContent = state.haptic ? 'Açık' : 'Kapalı';
+          hapticBtn.classList.toggle('active', state.haptic);
+        }
+
+        bindEvents();
+        loadMonthData(state.calendarYear, state.calendarMonth, false);
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>
